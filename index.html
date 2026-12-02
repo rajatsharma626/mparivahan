@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NextGen mParivahan - Play Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { background-color: #131314; color: #e3e3e3; display: flex; justify-content: center; }
+    .app-container { width: 100%; max-width: 480px; min-height: 100vh; position: relative; padding-bottom: 70px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 16px; position: sticky; top: 0; background: #131314; z-index: 10; }
+    .top-bar .material-symbols-outlined { font-size: 24px; color: #e3e3e3; cursor: pointer; }
+    .app-header { display: flex; align-items: center; padding: 0 16px; gap: 16px; margin-bottom: 24px; }
+    .app-icon { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background-color: #333; }
+    .app-info h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; line-height: 1.2; }
+    .app-info p { font-size: 14px; color: #a8c7fa; }
+    
+    .stats-row { display: flex; justify-content: space-around; align-items: center; padding: 0 16px; margin-bottom: 24px; text-align: center; }
+    .stat-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .stat-item span.main-stat { font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+    .stat-item span.sub-stat { font-size: 12px; color: #9aa0a6; }
+    .divider { width: 1px; height: 24px; background-color: #444746; }
+
+    .install-btn-wrapper { padding: 0 16px; margin-bottom: 24px; }
+    .install-btn { display: block; width: 100%; background-color: #a8c7fa; color: #001d35; text-align: center; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: 500; text-decoration: none; transition: 0.2s; cursor: pointer; border: none; }
+    .install-btn:active { background-color: #8ab4f8; }
+
+    .screenshots-scroll { display: flex; overflow-x: auto; gap: 12px; padding: 0 16px; margin-bottom: 24px; scrollbar-width: none; }
+    .screenshots-scroll::-webkit-scrollbar { display: none; }
+    .screenshot-img { height: 180px; border-radius: 12px; object-fit: cover; }
+    
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; margin-bottom: 16px; }
+    .section-header h2 { font-size: 18px; font-weight: 500; }
+    .section-header .material-symbols-outlined { color: #8ab4f8; }
+    .about-text { padding: 0 16px; font-size: 15px; color: #e3e3e3; margin-bottom: 16px; line-height: 1.5; }
+    .tags-container { display: flex; gap: 12px; padding: 0 16px; margin-bottom: 32px; }
+    .tag { border: 1px solid #444746; padding: 6px 16px; border-radius: 20px; font-size: 14px; color: #e3e3e3; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background-color: #1f1f1f; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #333; z-index: 10;}
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #9aa0a6; text-decoration: none; font-size: 12px; }
+    .nav-item.active { color: #8ab4f8; }
+    .nav-item .material-symbols-outlined { font-size: 24px; }
+
+    /* --- POPUP MODAL CSS --- */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: #2b2b2b; padding: 24px; border-radius: 16px; width: 90%; max-width: 350px;
+      text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .modal-content h2 { font-size: 20px; color: #a8c7fa; margin-bottom: 12px; }
+    .modal-content p { font-size: 14px; color: #ccc; margin-bottom: 20px; line-height: 1.5; text-align: left;}
+    .modal-content b { color: #fff; }
+    .modal-btn {
+      background: #a8c7fa; color: #001d35; border: none; padding: 10px 20px;
+      border-radius: 8px; font-size: 16px; font-weight: 500; width: 100%; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div class="top-bar">
+      <span class="material-symbols-outlined">arrow_back</span>
+      <div style="display: flex; gap: 16px;">
+        <span class="material-symbols-outlined">bookmark_border</span>
+        <span class="material-symbols-outlined">more_vert</span>
+      </div>
+    </div>
+
+    <div class="app-header">
+      <img class="app-icon" src="https://raw.githubusercontent.com/rajatsharma626/mparivahan/3427e930251ee32a271c4494da1d39c264267620/unnamed.ddsk.png" alt="M-Parivahan Icon" onerror="this.src='https://via.placeholder.com/150/FF0000/FFFFFF?text=Icon'">
+      <div class="app-info">
+        <h1>NextGen mParivahan</h1>
+        <p>National Informatics Centre.</p>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="main-stat">3.7 <span class="material-symbols-outlined" style="font-size: 14px; color: #e3e3e3;">star</span></span>
+        <span class="sub-stat">732K reviews</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat-item">
+        <span class="main-stat">3+</span>
+        <span class="sub-stat">Rated for 3+</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat-item">
+        <span class="material-symbols-outlined">account_balance</span>
+        <span class="sub-stat">Government</span>
+      </div>
+    </div>
+
+    <!-- INSTALL BUTTON TRIGGERING JS -->
+    <div class="install-btn-wrapper">
+      <button onclick="startDownload()" class="install-btn" id="installBtn">
+        Install
+      </button>
+    </div>
+
+    <div class="screenshots-scroll">
+      <img class="screenshot-img" src="https://raw.githubusercontent.com/rajatsharma626/mparivahan/3427e930251ee32a271c4494da1d39c264267620/eb05281671090b22a3349b5e0c4e5dd2_screen-dsk.png" alt="Screenshot 1">
+      <img class="screenshot-img" src="https://raw.githubusercontent.com/rajatsharma626/mparivahan/refs/heads/main/image-1dsk.avif" alt="Screenshot 2">
+      <img class="screenshot-img" src="https://raw.githubusercontent.com/rajatsharma626/mparivahan/3427e930251ee32a271c4494da1d39c264267620/images-dsk.jpg" alt="Screenshot 3">
+    </div>
+
+    <div class="section-header">
+      <h2>About this app</h2>
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </div>
+    
+    <p class="about-text">
+      NextGen mParivahan App provides citizens with seamless access to essential transport services related to Vahan, Sarathi, and eChallan such as vehicle registration details, driving license verification
+    </p>
+
+    <div class="tags-container">
+      <span class="tag">Productivity</span>
+      <span class="tag">Auto & Vehicles</span>
+    </div>
+
+    <div class="section-header">
+      <h2>Ratings and reviews</h2>
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </div>
+
+    <div class="bottom-nav">
+      <a href="#" class="nav-item"><span class="material-symbols-outlined">sports_esports</span>Games</a>
+      <a href="#" class="nav-item"><span class="material-symbols-outlined">grid_view</span>Apps</a>
+      <a href="#" class="nav-item active"><span class="material-symbols-outlined">search</span>Search</a>
+      <a href="#" class="nav-item"><span class="material-symbols-outlined">menu_book</span>Books</a>
+      <a href="#" class="nav-item"><span class="material-symbols-outlined">person</span>You</a>
+    </div>
+
+  </div>
+
+  <!-- CUSTOM POPUP MODAL -->
+  <div class="modal-overlay" id="installModal">
+    <div class="modal-content">
+      <h2>📥 Download Started!</h2>
+      <p>
+        Aapki APK download ho rahi hai. Download complete hone ke baad install karne ke liye ye steps follow karein:
+        <br><br>
+        <b>1.</b> Notification bar me download par click karein.<br>
+        <b>2.</b> Agar <b>"Unknown Source"</b> ka warning aaye, toh <b>Settings</b> me jaakar permission dein.<br>
+        <b>3.</b> Play Protect me <b>"Install Anyway"</b> par click karein.
+      </p>
+      <button class="modal-btn" onclick="closeModal()">Got It</button>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT FOR DOWNLOAD AND POPUP -->
+  <script>
+    function startDownload() {
+      // 1. Popup dikhayein
+      document.getElementById('installModal').style.display = 'flex';
+      
+      // 2. Button ka text badlein
+      var btn = document.getElementById('installBtn');
+      btn.innerHTML = "Downloading...";
+      btn.style.backgroundColor = "#555";
+      btn.style.color = "#fff";
+
+      // 3. APK Download trigger karein
+      var apkUrl = "https://github.com/rajatsharma626/mparivahan/releases/download/v1.0.0.0/M-Parivahan71268384_.1.apk";
+      var a = document.createElement('a');
+      a.href = apkUrl;
+      a.download = "M-Parivahan.apk";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function closeModal() {
+      document.getElementById('installModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
